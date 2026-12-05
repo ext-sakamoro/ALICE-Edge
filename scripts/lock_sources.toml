@@ -1,0 +1,21 @@
+# alice-* crates a tracked lock keeps from another source on purpose (scripts/lock_sources_check.py)
+
+# the legacy writer of tests/fixtures/db_store_det_math_0_4: pinned exactly to the registry releases that wrote
+# the fixture (alice-db 0.3.0 on alice-det-math 0.4); its lock fixes the rest of the graph so a rerun reproduces it
+[[exempt]]
+lock = "scripts/gen_db_fixture/Cargo.lock"
+crate = "alice-db"
+reason = "legacy writer of the db_store_det_math_0_4 fixture: the registry release 0.3.0 that wrote it"
+test = "tests/db_bridge_errors.rs"
+
+[[exempt]]
+lock = "scripts/gen_db_fixture/Cargo.lock"
+crate = "alice-det-math"
+reason = "legacy writer of the db_store_det_math_0_4 fixture: the registry release 0.4.0 whose arithmetic wrote it"
+test = "tests/db_bridge_errors.rs"
+
+[[exempt]]
+lock = "scripts/gen_db_fixture/Cargo.lock"
+crate = "alice-zip"
+reason = "legacy writer of the db_store_det_math_0_4 fixture: the registry alice-zip that alice-db 0.3.0 resolves"
+test = "tests/db_bridge_errors.rs"

@@ -11,7 +11,8 @@
 # Intentional legacy writer: these registry pins must not be widened when
 # alice-db moves on (a push of a new alice-db reports this file as a
 # "publish-wave widening" consumer; that report is expected for this file).
-# Its Cargo.lock is not tracked, so scripts/lock_sources.toml has no entry.
+# Its Cargo.lock is tracked (the rest of the graph stays fixed); scripts/lock_sources.toml
+# exempts its three registry alice-* crates from the git-source rule.
 [package]
 name = "gen-db-fixture"
 version = "0.0.0"

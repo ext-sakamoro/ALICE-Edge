@@ -6,7 +6,6 @@
 # of the resolved alice-det-math, so CI must build with the recorded versions
 # (nested crates such as scripts/gen_db_fixture/ keep theirs untracked; the fuzz crate resolves git dependencies on
 # branch main, so its lock is tracked and a fuzz build does not re-resolve)
-Cargo.lock
 !/Cargo.lock
 !/fuzz/Cargo.lock
 # the G3 syntax-tree tool is built with --locked: its lock is tracked (identical in every carrier)
